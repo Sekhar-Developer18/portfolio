@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==================== HEAD ==================== -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reddy Sekhar | Java Backend Developer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ==================== CSS ==================== -->
+  <style>
+
+    /* ── RESET & BASE ── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* smooth scroll when clicking nav links */
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── COLOR VARIABLES ── */
+    :root {
+      --yellow: #e8c84a;       /* accent color */
+      --dark: #0f0f0f;         /* page background */
+      --dark2: #1a1a1a;        /* section background */
+      --card: #222222;         /* card background */
+      --text: #e0e0e0;         /* main text */
+      --muted: #888888;        /* grey text */
+      --border: #333333;       /* border color */
+    }
+
+    /* ── REUSABLE STYLES ── */
+
+    /* Section wrapper */
+    .section {
+      padding: 80px 10%;
+    }
+
+    /* Alternate section background */
+    .section-dark {
+      background-color: var(--dark2);
+    }
+
+    /* Section heading */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: var(--yellow); /* highlighted word in yellow */
+    }
+
+    /* Small label above title */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    /* Divider line under title */
+    .divider {
+      width: 50px;
+      height: 3px;
+      background-color: var(--yellow);
+      margin-bottom: 40px;
+    }
+
+    /* Button styles */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-yellow {
+      background-color: var(--yellow);
+      color: #000;
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-yellow:hover {
+      background-color: transparent;
+      color: var(--yellow);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--yellow);
+      color: #000;
+    }
+
+    /* Card style */
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--yellow);
+    }
+
+    /* Tag/badge pill */
+    .tag {
+      display: inline-block;
+      background-color: rgba(232, 200, 74, 0.1);
+      color: var(--yellow);
+      border: 1px solid rgba(232, 200, 74, 0.3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      margin: 3px;
+    }
+
+
+    /* ==================== NAVBAR ==================== */
+
+    nav {
+      position: fixed;          /* stays at top while scrolling */
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 65px;
+      background-color: rgba(15, 15, 15, 0.95);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10%;
+      z-index: 999;             /* stays above all content */
+    }
+
+    /* Logo text */
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    /* Nav links list */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    /* Hamburger menu (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background-color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+
+    /* ==================== HERO SECTION ==================== */
+
+    #hero {
+      min-height: 100vh;        /* full screen height */
+      display: flex;
+      align-items: center;
+      padding: 80px 10% 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* two equal columns */
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Left side - text content */
+    .hero-greeting {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 5vw, 4rem); /* responsive font size */
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-name span {
+      color: var(--yellow);
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Right side - stats card */
+    .hero-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .stat-item {
+      border-left: 3px solid var(--yellow);
+      padding-left: 14px;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* Tech stack tags inside hero card */
+    .hero-stack-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hero-stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+
+    /* ==================== ABOUT SECTION ==================== */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Contact info list */
+    .contact-info-list {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-info-list li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+    }
+
+    .contact-info-list li strong {
+      color: var(--text);
+      min-width: 80px;
+    }
+
+    .contact-info-list li a {
+      color: var(--yellow);
+    }
+
+    .contact-info-list li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Info boxes on right side */
+    .about-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-box {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--yellow);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .info-box h4 {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+
+    /* ==================== SKILLS SECTION ==================== */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--yellow);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+
+    /* ==================== EXPERIENCE SECTION ==================== */
+
+    /* Timeline layout */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    /* Vertical line on the left */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--yellow), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 40px 30px;
+    }
+
+    /* Dot on the timeline */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--yellow);
+      border: 2px solid var(--dark);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-duration {
+      display: inline-block;
+      background-color: rgba(232, 200, 74, 0.1);
+      color: var(--yellow);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      margin-left: 8px;
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .timeline-company {
+      font-size: 0.85rem;
+      color: var(--yellow);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Bullet points */
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+    }
+
+    .timeline-bullets li::before {
+      content: '▹';
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+
+    /* ==================== PROJECTS SECTION ==================== */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      transition: transform 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--yellow);
+    }
+
+    /* Big number in background */
+    .project-number {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 4rem;
+      font-weight: 700;
+      color: rgba(232, 200, 74, 0.06);
+      line-height: 1;
+    }
+
+    .project-type {
+      font-size: 0.75rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .project-stack span {
+      background-color: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+    }
+
+
+    /* ==================== EDUCATION SECTION ==================== */
+
+    .edu-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px;
+      padding: 28px;
+      max-width: 600px;
+    }
+
+    .edu-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .edu-university {
+      font-size: 0.9rem;
+      color: var(--yellow);
+      margin-bottom: 4px;
+    }
+
+    .edu-year {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+
+    /* ==================== CONTACT SECTION ==================== */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-intro p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.9;
+    }
+
+    /* Contact link cards */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .contact-link-item:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .contact-link-icon {
+      font-size: 1.1rem;
+      color: var(--yellow);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .contact-link-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-link-value {
+      font-size: 0.9rem;
+    }
+
+    /* Contact form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    .btn-submit {
+      background-color: var(--yellow);
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      padding: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-submit:hover {
+      background-color: #d4b03a;
+      transform: translateY(-2px);
+    }
+
+
+    /* ==================== FOOTER ==================== */
+
+    footer {
+      background-color: var(--dark2);
+      border-top: 1px solid var(--border);
+      padding: 24px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-copy span {
+      color: var(--yellow);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+
+    /* ==================== SCROLL TO TOP BUTTON ==================== */
+
+    #scrollTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--yellow);
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;          /* hidden by default, shown via JS */
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    #scrollTop:hover {
+      background-color: #d4b03a;
+      transform: translateY(-3px);
+    }
+
+
+    /* ==================== ANIMATIONS ==================== */
+
+    /* Fade-up animation class (applied via JS) */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ==================== RESPONSIVE (MOBILE) ==================== */
+
+    @media (max-width: 900px) {
+      .section { padding: 60px 6%; }
+      nav { padding: 0 6%; }
+      #hero { padding: 80px 6% 40px; }
+      footer { padding: 20px 6%; }
+
+      /* Stack grids vertically on mobile */
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Show hamburger menu */
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background-color: rgba(15,15,15,0.98);
+        flex-direction: column;
+        padding: 20px 6%;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+  </style>
+</head>
+
+<!-- ==================== BODY ==================== -->
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <a href="#hero" class="nav-logo">RS/</a>
+
+    <!-- Hamburger icon for mobile -->
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+      <li><a href="#education" onclick="closeMenu()">Education</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero">
+    <div class="hero-grid">
+
+      <!-- Left: Text -->
+      <div>
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <h1 class="hero-name">Reddy<br /><span>Sekhar</span></h1>
+        <p class="hero-role">Java Backend Developer</p>
+        <p class="hero-desc">
+          Backend-focused Software Engineer with strong foundation in Core Java,
+          OOP, and Spring Boot. Building robust REST APIs and scalable systems
+          with clean layered architecture.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-yellow">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Hire Me</a>
+        </div>
+      </div>
+
+      <!-- Right: Stats Card -->
+      <div class="hero-card">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">0–1</div>
+            <div class="stat-label">Yr Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">B.Tech</div>
+            <div class="stat-label">JNTU Ananthapur</div>
+          </div>
+        </div>
+
+        <p class="hero-stack-title">Tech Stack</p>
+        <div class="hero-stack-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="section section-dark">
+    <div class="section-label">01 — About Me</div>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+    <div class="divider"></div>
+
+    <div class="about-grid">
+
+      <!-- Left: Text & Contact Info -->
+      <div class="about-text">
+        <p>
+          I'm a backend-focused Software Engineer with a strong foundation in
+          Core Java, OOP principles, and the Spring Boot ecosystem. My goal is
+          to write clean, maintainable code that follows industry-standard
+          layered architecture.
+        </p>
+        <p>
+          Currently working at Pathfinder Enterprises Solutions as a Jr.
+          Technical Associate, I handle enterprise application support — from
+          deployments and production troubleshooting to SQL reporting and
+          configuration management.
+        </p>
+        <p>
+          With hands-on internship experience developing RESTful APIs, I'm
+          actively seeking opportunities to grow as a Java Backend Developer
+          in a product-driven team.
+        </p>
+
+        <!-- Contact Details -->
+        <ul class="contact-info-list">
+          <li><strong>Location:</strong> Bengaluru, India</li>
+          <li><strong>Email:</strong> <a href="mailto:reddysekhar798@gmail.com">reddysekhar798@gmail.com</a></li>
+          <li><strong>Phone:</strong> 6303364672</li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/Sekhar-Developer18" target="_blank">Sekhar-Developer18</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/reddysekhar798" target="_blank">reddysekhar798</a></li>
+        </ul>
+      </div>
+
+      <!-- Right: Info Boxes -->
+      <div class="about-boxes">
+        <div class="info-box">
+          <h4>🎯 Current Role</h4>
+          <p>Jr. Technical Associate at Pathfinder Enterprises Solutions — enterprise app support, deployments, and database operations.</p>
+        </div>
+        <div class="info-box">
+          <h4>💡 Core Strength</h4>
+          <p>REST API development using Spring Boot with layered architecture (Controller → Service → Repository) and MySQL integration.</p>
+        </div>
+        <div class="info-box">
+          <h4>🎓 Education</h4>
+          <p>B.Tech in Electrical and Electronics Engineering from JNTU Ananthapur (2018–2022).</p>
+        </div>
+        <div class="info-box">
+          <h4>🚀 Goal</h4>
+          <p>Transition fully into a Java Backend Developer role, contributing to real-world product development with a collaborative engineering team.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="section">
+    <div class="section-label">02 — Skills</div>
+    <h2 class="section-title">Tech <span>Stack</span></h2>
+    <div class="divider"></div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card fade-up">
+        <div class="skill-icon">☕</div>
+        <h3>Core Java</h3>
+        <div class="skill-tags">
+          <span class="tag">OOP</span>
+          <span class="tag">Collections</span>
+          <span class="tag">Exception Handling</span>
+          <span class="tag">Encapsulation</span>
+          <span class="tag">Inheritance</span>
+          <span class="tag">Polymorphism</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <div class="skill-icon">🍃</div>
+        <h3>Frameworks</h3>
+        <div class="skill-tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring MVC</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Layered Architecture</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <div class="skill-icon">🗄️</div>
+        <h3>Database</h3>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span>
+          <span class="tag">SQL Joins</span>
+          <span class="tag">CRUD</span>
+          <span class="tag">Subqueries</span>
+          <span class="tag">DB Reporting</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-up">
+        <div class="skill-icon">🛠️</div>
+        <h3>Tools & Dev</h3>
+        <div class="skill-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Postman</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitLab</span>
+          <span class="tag">JSON</span>
+          <span class="tag">XML</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== EXPERIENCE SECTION ==================== -->
+  <section id="experience" class="section section-dark">
+    <div class="section-label">03 — Experience</div>
+    <h2 class="section-title">Work <span>History</span></h2>
+    <div class="divider"></div>
+
+    <div class="timeline">
+
+      <!-- Job 1 -->
+      <div class="timeline-item fade-up">
+        <p class="timeline-date">
+          Sep 2025 – Present
+          <span class="timeline-duration">7 months</span>
+        </p>
+        <h3 class="timeline-title">Jr. Technical Associate</h3>
+        <p class="timeline-company">Pathfinder Enterprises Solutions Pvt Ltd · Full-time</p>
+        <ul class="timeline-bullets">
+          <li>Supporting enterprise applications across deployment and post-live environments.</li>
+          <li>Troubleshooting production issues and resolving database-related incidents.</li>
+          <li>Executing SQL queries for data validation and management reporting.</li>
+          <li>Managing configuration files (JSON/XML) for system integrations.</li>
+        </ul>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="timeline-item fade-up">
+        <p class="timeline-date">
+          Nov 2022 – May 2023
+          <span class="timeline-duration">7 months</span>
+        </p>
+        <h3 class="timeline-title">Java Developer Intern</h3>
+        <p class="timeline-company">KodNest · Internship</p>
+        <ul class="timeline-bullets">
+          <li>Developed RESTful APIs using Spring Boot for real-world feature scenarios.</li>
+          <li>Implemented CRUD operations with MySQL database integration.</li>
+          <li>Structured applications using Controller, Service, and Repository layers.</li>
+          <li>Validated and tested API endpoints using Postman.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="section">
+    <div class="section-label">04 — Projects</div>
+    <h2 class="section-title">Featured <span>Work</span></h2>
+    <div class="divider"></div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card fade-up">
+        <div class="project-number">01</div>
+        <p class="project-type">Core Java · Console App</p>
+        <h3>Banking System Application</h3>
+        <p class="project-desc">
+          A console-based banking system built with Core Java. Supports account
+          creation, deposits, withdrawals, and balance inquiries with robust
+          input validation and exception handling throughout.
+        </p>
+        <div class="project-stack">
+          <span>Core Java</span>
+          <span>OOP</span>
+          <span>Encapsulation</span>
+          <span>Inheritance</span>
+          <span>Exception Handling</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card fade-up">
+        <div class="project-number">02</div>
+        <p class="project-type">Spring Boot · REST API</p>
+        <h3>Student Management API</h3>
+        <p class="project-desc">
+          A fully functional RESTful API for managing student records using
+          Spring Boot and MySQL. Implements full CRUD with clean separation
+          across Controller, Service, and Repository layers.
+        </p>
+        <div class="project-stack">
+          <span>Spring Boot</span>
+          <span>MySQL</span>
+          <span>REST API</span>
+          <span>Layered Architecture</span>
+          <span>Postman</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== EDUCATION SECTION ==================== -->
+  <section id="education" class="section section-dark">
+    <div class="section-label">05 — Education</div>
+    <h2 class="section-title">Academic <span>Background</span></h2>
+    <div class="divider"></div>
+
+    <div class="edu-card fade-up">
+      <h3>B.Tech — Electrical & Electronics Engineering</h3>
+      <p class="edu-university">Jawaharlal Nehru Technological University, Ananthapur</p>
+      <p class="edu-year">📅 2018 – 2022</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="section">
+    <div class="section-label">06 — Contact</div>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <div class="divider"></div>
+
+    <div class="contact-grid">
+
+      <!-- Left: Info & Links -->
+      <div class="contact-intro">
+        <p>
+          I'm currently open to Java Backend Developer opportunities. Whether
+          you have a role in mind or just want to connect, feel free to reach
+          out — I'll get back to you promptly.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:reddysekhar798@gmail.com" class="contact-link-item">
+            <span class="contact-link-icon">✉️</span>
+            <span>
+              <span class="contact-link-label">Email</span>
+              <span class="contact-link-value">reddysekhar798@gmail.com</span>
+            </span>
+          </a>
+
+          <a href="tel:6303364672" class="contact-link-item">
+            <span class="contact-link-icon">📞</span>
+            <span>
+              <span class="contact-link-label">Phone</span>
+              <span class="contact-link-value">6303364672</span>
+            </span>
+          </a>
+
+          <a href="https://linkedin.com/in/reddysekhar798" target="_blank" class="contact-link-item">
+            <span class="contact-link-icon">💼</span>
+            <span>
+              <span class="contact-link-label">LinkedIn</span>
+              <span class="contact-link-value">linkedin.com/in/reddysekhar798</span>
+            </span>
+          </a>
+
+          <a href="https://github.com/Sekhar-Developer18" target="_blank" class="contact-link-item">
+            <span class="contact-link-icon">🐙</span>
+            <span>
+              <span class="contact-link-label">GitHub</span>
+              <span class="contact-link-value">github.com/Sekhar-Developer18</span>
+            </span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div>
+        <form class="contact-form" action="https://formspree.io/f/mpqygovg" method="POST" onsubmit="handleFormSubmit(event)">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Job opportunity / Collaboration" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about the opportunity..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <p class="footer-copy">© 2026 <span>Reddy Sekhar</span>. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/reddysekhar798" target="_blank">LinkedIn</a>
+      <a href="https://github.com/Sekhar-Developer18" target="_blank">GitHub</a>
+      <a href="mailto:reddysekhar798@gmail.com">Email</a>
+    </div>
+  </footer>
+
+
+  <!-- ==================== SCROLL TO TOP BUTTON ==================== -->
+  <button id="scrollTop" onclick="scrollToTop()">↑</button>
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    /* ── 1. HAMBURGER MENU (Mobile Nav) ──
+       Toggles the nav links open/closed on small screens */
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('open');
+    }
+
+    function closeMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.remove('open');
+    }
+
+
+    /* ── 2. SCROLL TO TOP BUTTON ──
+       Shows a button when user scrolls down, hides when at top */
+    window.addEventListener('scroll', function () {
+      const scrollBtn = document.getElementById('scrollTop');
+
+      if (window.scrollY > 400) {
+        // Show button
+        scrollBtn.style.display = 'flex';
+      } else {
+        // Hide button
+        scrollBtn.style.display = 'none';
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+    /* ── 3. SCROLL REVEAL ANIMATION ──
+       Elements with class "fade-up" animate in when they enter the viewport */
+    const fadeElements = document.querySelectorAll('.fade-up');
+
+    // IntersectionObserver watches when elements appear on screen
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          // Element is visible — add "visible" class to trigger CSS animation
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1   // trigger when 10% of element is visible
+    });
+
+    // Apply observer to all fade-up elements
+    fadeElements.forEach(function (el) {
+      observer.observe(el);
+    });
+
+
+    /* ── 4. ACTIVE NAV LINK HIGHLIGHT ──
+       Highlights the nav link of the currently visible section */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', function () {
+      let currentSection = '';
+
+      sections.forEach(function (section) {
+        const sectionTop = section.offsetTop - 100;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(function (link) {
+        link.style.color = '';   // reset all to default
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.style.color = '#e8c84a';   // highlight active link in yellow
+        }
+      });
+    });
+
+
+    /* ── 5. CONTACT FORM SUBMIT ──
+       Shows a success message when the form is submitted */
+    function handleFormSubmit(event) {
+      event.preventDefault();   // stop page from reloading
+
+ 
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      // Submit to Formspree via fetch
+      const form = event.target;
+      const data = new FormData(form);
+
+      fetch('https://formspree.io/f/mpqygovg', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(response) {
+        if (response.ok) {
+          btn.textContent = '✓ Message Sent!';
+          btn.style.backgroundColor = '#2a8a4a';
+          form.reset();
+          setTimeout(function () {
+            btn.textContent = 'Send Message';
+            btn.style.backgroundColor = '';
+            btn.disabled = false;
+          }, 3000);
+        } else {
+          btn.textContent = 'Error! Try again';
+          btn.style.backgroundColor = '#cc0000';
+          btn.disabled = false;
+        }
+      })
+      .catch(function() {
+        btn.te
